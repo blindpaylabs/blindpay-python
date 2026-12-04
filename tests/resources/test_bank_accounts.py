@@ -299,7 +299,7 @@ class TestBankAccounts:
     @pytest.mark.asyncio
     async def test_create_rtp_bank_account(self):
         mocked_rtp_account = {
-            "id": "ba_JW5ZtlKMlgS1",
+            "id": "ba_000000000000",
             "type": "rtp",
             "name": "John Doe RTP",
             "beneficiary_name": "John Doe",
@@ -720,7 +720,7 @@ class TestBankAccountsSync:
 
     def test_create_rtp_bank_account(self):
         mocked_rtp_account = {
-            "id": "ba_JW5ZtlKMlgS1",
+            "id": "ba_000000000000",
             "type": "rtp",
             "name": "John Doe RTP",
             "beneficiary_name": "John Doe",
