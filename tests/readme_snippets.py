@@ -48,7 +48,7 @@ async def readme_block_3() -> None:
 async def readme_block_4(blindpay: BlindPay, request: Any) -> None:
     from blindpay import unwrap
 
-    response = await blindpay.customers.get("cu_000000000000")
+    response = await blindpay.customers.get("re_000000000000")
 
     if response["error"] is not None:
         error = response["error"]
@@ -79,19 +79,19 @@ async def readme_block_5(blindpay: BlindPay, quote_input: CreateTransferQuoteInp
 
 async def readme_block_6(blindpay: BlindPay) -> None:
     response = await blindpay.payouts.create_evm(
-        {"quote_id": "qu_000000000000", "wallet_id": "wa_000000000000"},
+        {"quote_id": "qu_000000000000", "wallet_id": "bl_000000000000"},
         {"idempotency_key": "payout-for-order-42", "timeout": 30, "headers": {"X-Trace": "abc"}},
     )
 
 
 async def readme_block_7(blindpay: BlindPay, blindpay_sync: BlindPaySync) -> None:
-    async for payout in blindpay.payouts.list_auto_paging({"customer_id": "cu_000000000000", "status": "completed"}):
+    async for payout in blindpay.payouts.list_auto_paging({"customer_id": "re_000000000000", "status": "completed"}):
         print(payout["id"], payout["status"])
 
     for customer in blindpay_sync.customers.list_auto_paging():
         ...
 
-    deposits = blindpay_sync.wallets.custodial.get_deposits_auto_paging({"customer_id": "cu_000000000000", "id": "wa_000000000000"})
+    deposits = blindpay_sync.wallets.custodial.get_deposits_auto_paging({"customer_id": "re_000000000000", "id": "bl_000000000000"})
 
 
 async def readme_block_8(blindpay: BlindPay, request: Any, secret: str, abort: Callable[[int], NoReturn]) -> None:

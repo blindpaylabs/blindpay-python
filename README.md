@@ -1,7 +1,7 @@
 # BlindPay Python SDK <img src="https://github.com/user-attachments/assets/c42b121d-adf1-467c-88ce-6f5be1efa93c" align="right" width="102"/>
 
-[![chat on Discord](https://img.shields.io/discord/856971667393609759.svg?logo=discord)](https://discord.gg/x7ap6Gkbe9)
-[![twitter](https://img.shields.io/twitter/follow/blindpaylabs?style=social)](https://twitter.com/intent/follow?screen_name=blindpaylabs)
+[Chat on Discord](https://discord.gg/x7ap6Gkbe9)
+[![twitter](https://img.shields.io/twitter/follow/blindpay?style=social)](https://twitter.com/intent/follow?screen_name=blindpay)
 [![Version](https://img.shields.io/github/v/release/blindpaylabs/blindpay-python?include_prereleases)](https://github.com/blindpaylabs/blindpay-python/releases)
 
 The official Python SDK for [BlindPay](https://blindpay.com) - Stablecoin API for global payments.
@@ -54,7 +54,7 @@ never change it.
 
 ## Resources
 
-Both clients expose the same namespaces (94 of 94 public API operations):
+Both clients expose the same namespaces:
 
 | Namespace | What it covers |
 |---|---|
@@ -124,7 +124,7 @@ Methods never raise for API or network errors. They return a dict with either `d
 ```python
 from blindpay import unwrap
 
-response = await blindpay.customers.get("cu_000000000000")
+response = await blindpay.customers.get("re_000000000000")
 
 if response["error"] is not None:
     error = response["error"]
@@ -185,7 +185,7 @@ Every resource method (except the `list_auto_paging` iterators) takes a trailing
 
 ```python
 response = await blindpay.payouts.create_evm(
-    {"quote_id": "qu_000000000000", "wallet_id": "wa_000000000000"},
+    {"quote_id": "qu_000000000000", "wallet_id": "bl_000000000000"},
     {"idempotency_key": "payout-for-order-42", "timeout": 30, "headers": {"X-Trace": "abc"}},
 )
 ```
@@ -228,13 +228,13 @@ bare list of **every** row (the spec allows either shape, and the return type co
 `pagination.next_page` for you:
 
 ```python
-async for payout in blindpay.payouts.list_auto_paging({"customer_id": "cu_000000000000", "status": "completed"}):
+async for payout in blindpay.payouts.list_auto_paging({"customer_id": "re_000000000000", "status": "completed"}):
     print(payout["id"], payout["status"])
 
 for customer in blindpay_sync.customers.list_auto_paging():
     ...
 
-deposits = blindpay_sync.wallets.custodial.get_deposits_auto_paging({"customer_id": "cu_000000000000", "id": "wa_000000000000"})
+deposits = blindpay_sync.wallets.custodial.get_deposits_auto_paging({"customer_id": "re_000000000000", "id": "bl_000000000000"})
 ```
 
 Pagers only page forward (`ending_before` raises `BlindPayError`). Each page goes through the retry policy above;

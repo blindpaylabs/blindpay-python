@@ -1,7 +1,7 @@
 [project]
 name = "blindpay"
 version = "4.1.1"
-description = "Official Python SDK for the Blindpay API — Global payments infrastructure"
+description = "Official Python SDK for the BlindPay API - Global payments infrastructure"
 readme = "README.md"
 authors = [{ name = "Blindpay", email = "alves@blindpay.com" }]
 license = { text = "MIT" }
@@ -23,7 +23,7 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/blindpaylabs/blindpay-python"
 Repository = "https://github.com/blindpaylabs/blindpay-python"
-Documentation = "https://api.blindpay.com/reference"
+Documentation = "https://blindpay.com/docs"
 "Bug Tracker" = "https://github.com/blindpaylabs/blindpay-python/issues"
 
 [build-system]
